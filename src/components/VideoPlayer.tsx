@@ -37,6 +37,7 @@ export default function VideoPlayer({ url, initialProgress = 0, onProgress, onEn
   return (
     <div className="relative w-full pt-[56.25%] bg-black rounded-lg overflow-hidden shadow-lg">
       <div className="absolute top-0 left-0 w-full h-full">
+        {/* @ts-ignore */}
         <ReactPlayer
           ref={playerRef}
           url={url}
