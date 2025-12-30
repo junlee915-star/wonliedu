@@ -1,65 +1,162 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Sparkles, GraduationCap, ArrowRight, Globe, Heart } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="flex flex-col min-h-screen">
+      {/* Hero Section */}
+      <section className="relative h-[80vh] flex items-center justify-center overflow-hidden bg-blue-900">
+        {/* Background Overlay */}
+        <div className="absolute inset-0 z-0">
+          <div className="absolute inset-0 bg-gradient-to-b from-blue-900/50 via-blue-900/20 to-blue-900/90 mix-blend-multiply"></div>
+          {/* Abstract animated background shapes could go here */}
+          <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=3000&auto=format&fit=crop')] bg-cover bg-center opacity-40"></div>
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="inline-flex items-center rounded-full px-4 py-1.5 border border-white/30 bg-white/10 backdrop-blur-md text-white font-medium mb-8 animate-in fade-in slide-in-from-bottom-4 duration-1000">
+            <Globe className="w-4 h-4 mr-2 text-blue-300" />
+            <span className="text-sm">Global Peace Federation</span>
+          </div>
+
+          <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tight mb-6 animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-100">
+            하나님 아래<br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-200 to-white">
+              인류 한 가족
+            </span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="text-xl md:text-2xl text-blue-100 max-w-2xl mx-auto mb-12 font-light leading-relaxed animate-in fade-in slide-in-from-bottom-8 duration-1000 delay-200">
+            서로 다른 우리가 하나되어 평화로운 세상을 만드는 꿈.<br />
+            참된 사랑과 진리의 말씀으로 시작됩니다.
           </p>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 animate-in fade-in zoom-in duration-1000 delay-300">
+            {/* Option 1: Path to Happiness */}
+            <Link
+              href="/lectures/intro"
+              className="group relative w-full sm:w-80 overflow-hidden rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-8 hover:bg-white/20 transition-all duration-300 hover:scale-[1.02] text-left"
+            >
+              <div className="absolute top-0 right-0 p-6 opacity-20 transition-transform group-hover:scale-110 group-hover:rotate-12 duration-500">
+                <Sparkles className="text-yellow-400 w-24 h-24" />
+              </div>
+              <div className="relative z-10">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center mb-4 shadow-lg group-hover:shadow-yellow-500/30 transition-shadow">
+                  <Sparkles className="text-white w-6 h-6" />
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-2">처음 오셨나요?</h3>
+                <p className="text-blue-100 text-sm mb-6 h-10">
+                  쉽고 재미있는 이야기로 배우는<br /> 행복의 길 바로가기
+                </p>
+                <div className="flex items-center text-yellow-300 font-bold text-sm group-hover:translate-x-1 transition-transform">
+                  시작하기 <ArrowRight className="ml-1 w-4 h-4" />
+                </div>
+              </div>
+            </Link>
+
+            {/* Option 2: Wonli Academy */}
+            <Link
+              href="/lectures/academy"
+              className="group relative w-full sm:w-80 overflow-hidden rounded-2xl bg-gradient-to-bl from-blue-600/30 to-blue-900/30 backdrop-blur-md border border-white/20 p-8 hover:bg-blue-800/40 transition-all duration-300 hover:scale-[1.02] text-left"
+            >
+              <div className="absolute top-0 right-0 p-6 opacity-20 transition-transform group-hover:scale-110 group-hover:-rotate-12 duration-500">
+                <GraduationCap className="text-blue-300 w-24 h-24" />
+              </div>
+              <div className="relative z-10">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center mb-4 shadow-lg group-hover:shadow-blue-500/30 transition-shadow">
+                  <GraduationCap className="text-white w-6 h-6" />
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-2">원리 공부하기</h3>
+                <p className="text-blue-100 text-sm mb-6 h-10">
+                  체계적이고 깊이 있는 진리 탐구<br /> 원리 아카데미 바로가기
+                </p>
+                <div className="flex items-center text-blue-300 font-bold text-sm group-hover:translate-x-1 transition-transform">
+                  입장하기 <ArrowRight className="ml-1 w-4 h-4" />
+                </div>
+              </div>
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        {/* Scroll Indicator */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <div className="w-6 h-10 rounded-full border-2 border-white/30 flex justify-center p-1">
+            <div className="w-1.5 h-1.5 bg-white rounded-full animate-scroll-down"></div>
+          </div>
         </div>
-      </main>
+      </section>
+
+      {/* Vision Section */}
+      <section className="py-24 bg-white relative overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div className="text-center mb-16">
+            <h2 className="text-primary font-semibold tracking-wide uppercase mb-4">Vision & Mission</h2>
+            <h3 className="text-4xl font-bold text-gray-900 mb-6">평화를 이루는 참사랑의 실천</h3>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              우리는 국경과 인종, 종교를 넘어 하나님을 중심한 하나의 대가족 사회를 지향합니다.<br />
+              서로를 위하는 참사랑의 삶을 통해 영구한 평화세계를 만들어갑니다.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div className="text-center p-8 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-xl transition-all duration-300 border border-transparent hover:border-gray-100">
+              <div className="w-16 h-16 mx-auto bg-rose-100 rounded-full flex items-center justify-center mb-6">
+                <Heart className="text-rose-600 w-8 h-8" />
+              </div>
+              <h4 className="text-xl font-bold text-gray-900 mb-4">위하는 삶</h4>
+              <p className="text-gray-600 leading-relaxed">
+                자신보다는 남을, 개인보다는 전체를 먼저 생각하는 '위하는 삶'의 가치를 실천합니다.
+              </p>
+            </div>
+            <div className="text-center p-8 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-xl transition-all duration-300 border border-transparent hover:border-gray-100">
+              <div className="w-16 h-16 mx-auto bg-blue-100 rounded-full flex items-center justify-center mb-6">
+                <Globe className="text-blue-600 w-8 h-8" />
+              </div>
+              <h4 className="text-xl font-bold text-gray-900 mb-4">국제 평화 운동</h4>
+              <p className="text-gray-600 leading-relaxed">
+                세계 지도자들과 함께 갈등과 분쟁을 해결하고 진정한 평화 정착을 위해 노력합니다.
+              </p>
+            </div>
+            <div className="text-center p-8 rounded-2xl bg-gray-50 hover:bg-white hover:shadow-xl transition-all duration-300 border border-transparent hover:border-gray-100">
+              <div className="w-16 h-16 mx-auto bg-yellow-100 rounded-full flex items-center justify-center mb-6">
+                <Sparkles className="text-yellow-600 w-8 h-8" />
+              </div>
+              <h4 className="text-xl font-bold text-gray-900 mb-4">참가정 운동</h4>
+              <p className="text-gray-600 leading-relaxed">
+                건강한 가정이 건강한 사회와 국가의 기초임을 알리고, 참가정의 가치를 확산합니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Banner */}
+      <section className="bg-primary py-24 relative overflow-hidden">
+        <div className="absolute inset-0 bg-blue-900/50"></div>
+        <div className="absolute top-0 right-0 -mr-20 -mt-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 bg-white/10 rounded-full blur-3xl"></div>
+
+        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
+          <h2 className="text-4xl font-bold text-white mb-8">지금 바로 시작해보세요</h2>
+          <p className="text-blue-100 mb-12 text-xl max-w-2xl mx-auto">
+            인생의 목적과 가치를 찾아가는 소중한 여정, WonliEdu가 함께하겠습니다.
+          </p>
+          <div className="flex flex-col sm:flex-row justify-center gap-4">
+            <Link
+              href="/happiness"
+              className="px-8 py-4 bg-white text-primary font-bold rounded-xl hover:bg-blue-50 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1"
+            >
+              행복의 길 시작하기
+            </Link>
+            <Link
+              href="/login"
+              className="px-8 py-4 bg-transparent border-2 border-white/30 text-white font-bold rounded-xl hover:bg-white/10 transition-all"
+            >
+              무료 회원가입
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
