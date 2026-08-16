@@ -123,7 +123,12 @@ export default function LectureDetailPage({ params }: { params: Promise<{ id: st
         );
     }
 
-    const backLink = lecture.category === 'intro' ? '/lectures/intro' : '/lectures/academy';
+    const backLink =
+        lecture.category === 'intro'
+            ? '/lectures/intro'
+            : lecture.category === 'blessing'
+                ? '/blessing/curriculum'
+                : '/lectures/academy';
 
     return (
         <div className="min-h-screen bg-gray-900 text-white">

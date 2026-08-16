@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Sparkles, GraduationCap, ArrowRight, Globe, Heart } from "lucide-react";
+import { Sparkles, GraduationCap, ArrowRight, Globe, Heart, ClipboardCheck } from "lucide-react";
 
 export default function Home() {
   return (
@@ -31,11 +31,11 @@ export default function Home() {
             참된 사랑과 진리의 말씀으로 시작됩니다.
           </p>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-6 animate-in fade-in zoom-in duration-1000 delay-300">
+          <div className="flex flex-col lg:flex-row items-center justify-center gap-6 animate-in fade-in zoom-in duration-1000 delay-300">
             {/* Option 1: Path to Happiness */}
             <Link
               href="/lectures/intro"
-              className="group relative w-full sm:w-80 overflow-hidden rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-8 hover:bg-white/20 transition-all duration-300 hover:scale-[1.02] text-left"
+              className="group relative w-full lg:w-72 overflow-hidden rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 p-8 hover:bg-white/20 transition-all duration-300 hover:scale-[1.02] text-left"
             >
               <div className="absolute top-0 right-0 p-6 opacity-20 transition-transform group-hover:scale-110 group-hover:rotate-12 duration-500">
                 <Sparkles className="text-yellow-400 w-24 h-24" />
@@ -57,7 +57,7 @@ export default function Home() {
             {/* Option 2: Wonli Academy */}
             <Link
               href="/lectures/academy"
-              className="group relative w-full sm:w-80 overflow-hidden rounded-2xl bg-gradient-to-bl from-blue-600/30 to-blue-900/30 backdrop-blur-md border border-white/20 p-8 hover:bg-blue-800/40 transition-all duration-300 hover:scale-[1.02] text-left"
+              className="group relative w-full lg:w-72 overflow-hidden rounded-2xl bg-gradient-to-bl from-blue-600/30 to-blue-900/30 backdrop-blur-md border border-white/20 p-8 hover:bg-blue-800/40 transition-all duration-300 hover:scale-[1.02] text-left"
             >
               <div className="absolute top-0 right-0 p-6 opacity-20 transition-transform group-hover:scale-110 group-hover:-rotate-12 duration-500">
                 <GraduationCap className="text-blue-300 w-24 h-24" />
@@ -72,6 +72,28 @@ export default function Home() {
                 </p>
                 <div className="flex items-center text-blue-300 font-bold text-sm group-hover:translate-x-1 transition-transform">
                   입장하기 <ArrowRight className="ml-1 w-4 h-4" />
+                </div>
+              </div>
+            </Link>
+
+            {/* Option 3: Blessing */}
+            <Link
+              href="/blessing"
+              className="group relative w-full lg:w-72 overflow-hidden rounded-2xl bg-gradient-to-bl from-rose-500/30 to-rose-900/30 backdrop-blur-md border border-white/20 p-8 hover:bg-rose-800/40 transition-all duration-300 hover:scale-[1.02] text-left"
+            >
+              <div className="absolute top-0 right-0 p-6 opacity-20 transition-transform group-hover:scale-110 group-hover:-rotate-12 duration-500">
+                <Heart className="text-rose-300 w-24 h-24" />
+              </div>
+              <div className="relative z-10">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-rose-400 to-pink-500 flex items-center justify-center mb-4 shadow-lg group-hover:shadow-rose-500/30 transition-shadow">
+                  <Heart className="text-white w-6 h-6" />
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-2">축복을 준비하시나요?</h3>
+                <p className="text-blue-100 text-sm mb-6 h-10">
+                  축복의 의미부터 준비사항까지<br /> 축복 안내 바로가기
+                </p>
+                <div className="flex items-center text-rose-300 font-bold text-sm group-hover:translate-x-1 transition-transform">
+                  알아보기 <ArrowRight className="ml-1 w-4 h-4" />
                 </div>
               </div>
             </Link>
@@ -130,6 +152,63 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Blessing Section */}
+      <section className="py-24 bg-gradient-to-br from-rose-50 via-white to-blue-50 relative overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <div className="inline-flex items-center rounded-full px-4 py-1.5 border border-rose-200 bg-rose-50 text-rose-600 font-medium mb-6">
+                <Heart className="w-4 h-4 mr-2" />
+                <span className="text-sm">가정연합 축복결혼</span>
+              </div>
+              <h3 className="text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                축복을 준비하고 계신가요?
+              </h3>
+              <p className="text-gray-600 text-lg leading-relaxed mb-8">
+                축복의 의미를 알아보고, 필요한 교육과정과 준비사항을 체크리스트로
+                하나씩 완료해가세요. 로그인하면 나의 준비 현황이 저장됩니다.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link
+                  href="/blessing"
+                  className="inline-flex items-center justify-center px-6 py-3.5 bg-primary text-white font-bold rounded-xl hover:bg-blue-800 transition-all shadow-md hover:shadow-lg"
+                >
+                  축복 안내 보기 <ArrowRight className="ml-2 w-4 h-4" />
+                </Link>
+                <Link
+                  href="/blessing/prepare"
+                  className="inline-flex items-center justify-center px-6 py-3.5 bg-white border-2 border-primary/20 text-primary font-bold rounded-xl hover:bg-blue-50 transition-all"
+                >
+                  준비 체크리스트 <ClipboardCheck className="ml-2 w-4 h-4" />
+                </Link>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <Sparkles className="text-rose-500 mb-3" size={24} />
+                <p className="font-bold text-gray-900 text-sm">축복의 의미</p>
+                <p className="text-xs text-gray-500 mt-1">참사랑과 참가정 이해하기</p>
+              </div>
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <GraduationCap className="text-blue-500 mb-3" size={24} />
+                <p className="font-bold text-gray-900 text-sm">예비 교육과정</p>
+                <p className="text-xs text-gray-500 mt-1">5개 강의로 배우는 축복</p>
+              </div>
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <ClipboardCheck className="text-emerald-500 mb-3" size={24} />
+                <p className="font-bold text-gray-900 text-sm">준비 체크리스트</p>
+                <p className="text-xs text-gray-500 mt-1">상담·서약·서류 관리</p>
+              </div>
+              <div className="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <Heart className="text-amber-500 mb-3" size={24} />
+                <p className="font-bold text-gray-900 text-sm">진행률 확인</p>
+                <p className="text-xs text-gray-500 mt-1">한눈에 보는 준비 현황</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Banner */}
       <section className="bg-primary py-24 relative overflow-hidden">
         <div className="absolute inset-0 bg-blue-900/50"></div>
@@ -143,7 +222,7 @@ export default function Home() {
           </p>
           <div className="flex flex-col sm:flex-row justify-center gap-4">
             <Link
-              href="/happiness"
+              href="/lectures/intro"
               className="px-8 py-4 bg-white text-primary font-bold rounded-xl hover:bg-blue-50 transition-all shadow-lg hover:shadow-xl hover:-translate-y-1"
             >
               행복의 길 시작하기

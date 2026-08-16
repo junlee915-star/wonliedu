@@ -3,8 +3,10 @@ create extension if not exists "uuid-ossp";
 
 -- Create Enum Types
 create type user_role as enum ('member', 'instructor', 'admin');
--- 'intro' = Happiness Path, 'academy' = Wonli Academy
-create type lecture_category as enum ('intro', 'academy');
+-- 'intro' = Happiness Path, 'academy' = Wonli Academy, 'blessing' = Blessing Prep Curriculum
+create type lecture_category as enum ('intro', 'academy', 'blessing');
+-- Checklist item categories for Blessing preparation (non-video items)
+create type blessing_item_category as enum ('education', 'counseling', 'document', 'pledge');
 
 -- 1. profiles: 사용자 정보 (ID, 닉네임, 권한)
 create table public.profiles (
@@ -41,10 +43,34 @@ create table public.progress (
   unique(user_id, lecture_id)
 );
 
+-- 4. blessing_checklist_items: 축복 준비를 위한 체크리스트 항목 (서류/상담/서약 등 영상이 아닌 준비사항)
+create table public.blessing_checklist_items (
+  id uuid default uuid_generate_v4() primary key,
+  category blessing_item_category not null,
+  title text not null,
+  description text,
+  order_index integer default 0,
+  created_at timestamp with time zone default timezone('utc'::text, now()) not null
+);
+
+-- 5. blessing_progress: 사용자별 축복 준비 체크리스트 진행 상황
+create table public.blessing_progress (
+  id uuid default uuid_generate_v4() primary key,
+  user_id uuid references public.profiles(id) on delete cascade not null,
+  item_id uuid references public.blessing_checklist_items(id) on delete cascade not null,
+  is_completed boolean default false,
+  completed_at timestamp with time zone,
+  note text,
+  updated_at timestamp with time zone default timezone('utc'::text, now()),
+  unique(user_id, item_id)
+);
+
 -- RLS Policies
 alter table public.profiles enable row level security;
 alter table public.lectures enable row level security;
 alter table public.progress enable row level security;
+alter table public.blessing_checklist_items enable row level security;
+alter table public.blessing_progress enable row level security;
 
 -- Profiles policies
 create policy "Users can view their own profile" on public.profiles
@@ -60,6 +86,14 @@ create policy "Lectures are viewable by everyone" on public.lectures
 create policy "Users can view their own progress" on public.progress
   for select using (auth.uid() = user_id);
 create policy "Users can insert/update their own progress" on public.progress
+  for all using (auth.uid() = user_id);
+
+-- Blessing checklist policies (Readable by everyone, editable per-user progress)
+create policy "Blessing checklist items are viewable by everyone" on public.blessing_checklist_items
+  for select using (true);
+create policy "Users can view their own blessing progress" on public.blessing_progress
+  for select using (auth.uid() = user_id);
+create policy "Users can insert/update their own blessing progress" on public.blessing_progress
   for all using (auth.uid() = user_id);
 
 -- Enable vector extension (Keep for future RAG usage)
