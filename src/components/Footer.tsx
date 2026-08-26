@@ -22,10 +22,11 @@ export default function Footer() {
                     <div>
                         <h4 className="text-lg font-semibold mb-4 text-secondary">바로가기</h4>
                         <ul className="space-y-2">
-                            <li><Link href="/courses" className="text-gray-300 hover:text-white transition-colors">강의 목록</Link></li>
-                            <li><Link href="/instructors" className="text-gray-300 hover:text-white transition-colors">강사진 소개</Link></li>
+                            <li><Link href="/intro" className="text-gray-300 hover:text-white transition-colors">가정연합 소개</Link></li>
+                            <li><Link href="/blessing" className="text-gray-300 hover:text-white transition-colors">축복 안내</Link></li>
+                            <li><Link href="/blessing/prepare" className="text-gray-300 hover:text-white transition-colors">축복 준비 체크리스트</Link></li>
+                            <li><Link href="/lectures/academy" className="text-gray-300 hover:text-white transition-colors">강의 목록</Link></li>
                             <li><Link href="/faq" className="text-gray-300 hover:text-white transition-colors">자주 묻는 질문</Link></li>
-                            <li><Link href="/support" className="text-gray-300 hover:text-white transition-colors">고객지원</Link></li>
                         </ul>
                     </div>
 

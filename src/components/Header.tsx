@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Menu, X, Sparkles, GraduationCap, Users } from 'lucide-react';
+import { Menu, X, Sparkles, GraduationCap, Users, Heart } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 
 export default function Header() {
@@ -10,9 +10,10 @@ export default function Header() {
     const pathname = usePathname();
 
     const menuItems = [
-        { name: '소개', href: '/intro' },
+        { name: '가정연합 소개', href: '/intro' },
         { name: '행복의 길', href: '/lectures/intro', icon: Sparkles },
         { name: '원리 아카데미', href: '/lectures/academy', icon: GraduationCap },
+        { name: '축복 안내', href: '/blessing', icon: Heart },
         { name: '커뮤니티', href: '/community', icon: Users },
     ];
 
